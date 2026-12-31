@@ -68,6 +68,11 @@ class TupleEnum(enum.Enum):
         return dict(cls.chinese_choices())
 
     @classmethod
+    def member_items(cls) -> Dict:
+        """Return a new mapping from each enum value to its member."""
+        return {member.value: member for member in cls}
+
+    @classmethod
     def values(cls) -> Tuple:
         return tuple(_.value for _ in cls)
 
